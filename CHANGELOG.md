@@ -10,6 +10,11 @@ ERPNext-Site. Maßgeblich für die aktuelle App-Version ist
 
 Keine weiteren Änderungen vorgemerkt.
 
+## 0.5.3 – 03.12.2026
+
+- Liefert das Server Script zur Überfälligkeitsprüfung bei Leads deaktiviert
+  aus. Damit übernimmt die Migration den auf AZ Live vorgesehenen Zustand.
+
 ## 0.5.2 – 03.12.2026
 
 ### ZUGFeRD-PDF beim manuellen Rechnungsversand vorauswählen
@@ -138,7 +143,7 @@ Die Aktivierungswerte stammen aus den JSON-Dateien. Server Scripts können zusä
 | Customer Internal Number Auto Assignment - Update | aktiviert | Customer | Before Save | [az_it/fixtures/server_script.json](az_it/fixtures/server_script.json) | Exportierter Datenbankstatus; Live-Installation ungeprüft. |
 | Glockenbenachrichtigung bei eingehender Email | aktiviert | Communication | After Insert | [az_it/fixtures/server_script.json](az_it/fixtures/server_script.json) | Exportierter Datenbankstatus; Live-Installation ungeprüft. |
 | Lead - Mutterunternehmen wird nach Speichern auf verlinkter Adresse u Kontakt jeweils verlinkt | aktiviert | Lead | Before Save | [az_it/fixtures/server_script.json](az_it/fixtures/server_script.json) | Exportierter Datenbankstatus; Live-Installation ungeprüft. |
-| Lead - Pruefung neuer Aufgaben 4d nach WVL ToDo oder 2 davor, sonst Feld befüllen | aktiviert | Lead | Daily | [az_it/fixtures/server_script.json](az_it/fixtures/server_script.json) | Exportierter Datenbankstatus; Live-Installation ungeprüft. |
+| Lead - Pruefung neuer Aufgaben 4d nach WVL ToDo oder 2 davor, sonst Feld befüllen | deaktiviert | Lead | Daily | [az_it/fixtures/server_script.json](az_it/fixtures/server_script.json) | Exportierter Datenbankstatus; Live-Installation ungeprüft. |
 | Lieferschein - ausliefernder_mitarbieter beim Speichern eintragen | aktiviert | Delivery Note | Before Save | [az_it/fixtures/server_script.json](az_it/fixtures/server_script.json) | Exportierter Datenbankstatus; Live-Installation ungeprüft. |
 | Seriennummer - Eingangsrechnung über SN-Bündel ermitteln und eintragen | aktiviert | Purchase Invoice | Before Submit | [az_it/fixtures/server_script.json](az_it/fixtures/server_script.json) | Exportierter Datenbankstatus; Live-Installation ungeprüft. FEHLT in hooks.py fixtures: wird bei erneutem Export nicht ausgewählt. |
 

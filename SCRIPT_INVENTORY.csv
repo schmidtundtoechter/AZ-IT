@@ -19,7 +19,7 @@ Server Script;Chance - Mutterunternehmen wird nach Speichern auf verlinkter Adre
 Server Script;Customer Internal Number Auto Assignment - Update;aktiviert;Customer;Before Save;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft."
 Server Script;Glockenbenachrichtigung bei eingehender Email;aktiviert;Communication;After Insert;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft."
 Server Script;Lead - Mutterunternehmen wird nach Speichern auf verlinkter Adresse u Kontakt jeweils verlinkt;aktiviert;Lead;Before Save;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft."
-Server Script;Lead - Pruefung neuer Aufgaben 4d nach WVL ToDo oder 2 davor, sonst Feld befüllen;aktiviert;Lead;Daily;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft."
+Server Script;Lead - Pruefung neuer Aufgaben 4d nach WVL ToDo oder 2 davor, sonst Feld befüllen;deaktiviert;Lead;Daily;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft."
 Server Script;Lieferschein - ausliefernder_mitarbieter beim Speichern eintragen;aktiviert;Delivery Note;Before Save;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft."
 Server Script;Seriennummer - Eingangsrechnung über SN-Bündel ermitteln und eintragen;aktiviert;Purchase Invoice;Before Submit;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft. FEHLT in hooks.py fixtures: wird bei erneutem Export nicht ausgewählt."
 Server-Code / Werkzeug;invoice_email_attachment.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/api/invoice_email_attachment.py;
