@@ -22,6 +22,7 @@ Server Script;Lead - Mutterunternehmen wird nach Speichern auf verlinkter Adress
 Server Script;Lead - Pruefung neuer Aufgaben 4d nach WVL ToDo oder 2 davor, sonst Feld befüllen;aktiviert;Lead;Daily;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft."
 Server Script;Lieferschein - ausliefernder_mitarbieter beim Speichern eintragen;aktiviert;Delivery Note;Before Save;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft."
 Server Script;Seriennummer - Eingangsrechnung über SN-Bündel ermitteln und eintragen;aktiviert;Purchase Invoice;Before Submit;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft. FEHLT in hooks.py fixtures: wird bei erneutem Export nicht ausgewählt."
+Server-Code / Werkzeug;invoice_email_attachment.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/api/invoice_email_attachment.py;
 Server-Code / Werkzeug;script_inventory.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/api/script_inventory.py;
 Server-Code / Werkzeug;debug_dunning.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/debug_dunning.py;
 Server-Code / Werkzeug;test_wa_nummer.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/doctype/wa_nummer/test_wa_nummer.py;
@@ -33,6 +34,7 @@ Client-Code;customer.js;registriert;;;az_it/az_it/js_scripts/customer.js;doctype
 Client-Code;lead.js;registriert;;;az_it/az_it/js_scripts/lead.js;doctype_js: Lead
 Client-Code;quotation.js;registriert;;;az_it/az_it/js_scripts/quotation.js;doctype_js: Quotation
 Client-Code;sales_invoice.js;registriert;;;az_it/az_it/js_scripts/sales_invoice.js;doctype_js: Sales Invoice
+Client-Code;sales_invoice_email_attachment.js;registriert;;;az_it/az_it/js_scripts/sales_invoice_email_attachment.js;doctype_js: Sales Invoice
 Client-Code;sales_order.js;registriert;;;az_it/az_it/js_scripts/sales_order.js;doctype_js: Sales Order
 Server-Code / Werkzeug;diagnostics_cli.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/page/system_diagnostics/diagnostics_cli.py;
 Server-Code / Werkzeug;diagnostics_core.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/page/system_diagnostics/diagnostics_core.py;
@@ -58,6 +60,7 @@ Server-Code / Werkzeug;backup_sync.py;bei Aufruf / Hilfsdatei;;;backup_sync.py;
 Server-Code / Werkzeug;check-az.sh;bei Aufruf / Hilfsdatei;;;check-az.sh;
 Server-Code / Werkzeug;inspect-ca.sh;bei Aufruf / Hilfsdatei;;;inspect-ca.sh;
 Server-Code / Werkzeug;test_customer_numbering.py;bei Aufruf / Hilfsdatei;;;tests/test_customer_numbering.py;
+Client-Code;test_invoice_email_attachment.js;bei Aufruf / Hilfsdatei;;;tests/test_invoice_email_attachment.js;
 Server-Code / Werkzeug;test_versioning.py;bei Aufruf / Hilfsdatei;;;tests/test_versioning.py;
 Server-Code / Werkzeug;bump_version.py;bei Aufruf / Hilfsdatei;;;tools/bump_version.py;
 Server-Code / Werkzeug;script_inventory.py;bei Aufruf / Hilfsdatei;;;tools/script_inventory.py;

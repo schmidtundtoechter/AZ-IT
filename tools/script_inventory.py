@@ -39,8 +39,9 @@ def collect_rows():
     def bind(path, description):
         bindings.setdefault(path, []).append(description)
 
-    for doctype, path in hooks["doctype_js"].items():
-        bind("az_it/" + path, f"doctype_js: {doctype}")
+    for doctype, paths in hooks["doctype_js"].items():
+        for path in paths if isinstance(paths, list) else [paths]:
+            bind("az_it/" + path, f"doctype_js: {doctype}")
     for doctype, events in hooks["doc_events"].items():
         for event, functions in events.items():
             for function in functions if isinstance(functions, list) else [functions]:
@@ -54,6 +55,9 @@ def collect_rows():
         if line.startswith("az_it."):
             bind(line.replace(".", "/") + ".py", "Registrierter Migrationspatch; einmalig pro Site")
     for path in sorted(ROOT.rglob("*")):
+        # Downloaded lab dependencies and runtime output are not AZ-IT app code.
+        if path.is_relative_to(ROOT / "local-test/vendor") or path.is_relative_to(ROOT / "local-test/.runtime"):
+            continue
         if path.suffix not in (".py", ".js", ".sh") or ".git" in path.parts or path.name == "__init__.py":
             continue
         relative = path.relative_to(ROOT).as_posix()

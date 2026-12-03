@@ -46,7 +46,10 @@ app_license = "mit"
 doctype_js = {
     "Lead": "az_it/js_scripts/lead.js",
     "Customer": "az_it/js_scripts/customer.js",
-    "Sales Invoice": "az_it/js_scripts/sales_invoice.js",
+    "Sales Invoice": [
+        "az_it/js_scripts/sales_invoice.js",
+        "az_it/js_scripts/sales_invoice_email_attachment.js",
+    ],
     "Sales Order": "az_it/js_scripts/sales_order.js",
     "Quotation": "az_it/js_scripts/quotation.js",
     "Auto Repeat": "az_it/js_scripts/auto_repeat.js",

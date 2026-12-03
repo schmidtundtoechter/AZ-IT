@@ -10,6 +10,23 @@ ERPNext-Site. Maßgeblich für die aktuelle App-Version ist
 
 Keine weiteren Änderungen vorgemerkt.
 
+## 0.5.2 – 03.12.2026
+
+### ZUGFeRD-PDF beim manuellen Rechnungsversand vorauswählen
+
+- Öffnet beim ersten E-Mail-Entwurf für eine gebuchte Rechnung den normalen
+  Dialog mit dem gespeicherten ZUGFeRD-PDF und ohne zusätzlichen Dokumentendruck.
+- Prüft zuerst den Standarddateinamen, danach Namen mit Kollisionszusatz und
+  schließlich weitere PDFs. Die Suche endet bei der ersten eingebetteten
+  CrossIndustryInvoice-XML mit passender Rechnungsnummer.
+- Bewahrt die manuelle Anhangsauswahl beim Wiederöffnen. Nach Verwerfen oder
+  erfolgreichem Versand gilt für den nächsten Entwurf wieder die Vorauswahl.
+- Prüft den Rechnungs- und Dateizugriff. Empfänger- und Absenderlogik bleiben
+  beim bisherigen Ablauf. Automatische Wiederholungen verwenden ihren eigenen
+  Versandpfad.
+- Getestet mit Frappe 15.113.0 und ERPNext 15.114.0 im Labor, einschließlich
+  Browserdialog, DATEV- und Archiv-PDF sowie Verwerfen und Neuöffnen.
+
 ## 0.5.1 – 19.10.2026
 
 ### 19.10.2026 – Interne Kundennummer ausschließlich serverseitig vergeben
@@ -131,6 +148,7 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 
 | Typ | Datei | Einbindung | Details |
 | --- | --- | --- | --- |
+| Server-Code / Werkzeug | [az_it/az_it/api/invoice_email_attachment.py](az_it/az_it/api/invoice_email_attachment.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/api/script_inventory.py](az_it/az_it/api/script_inventory.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/debug_dunning.py](az_it/az_it/debug_dunning.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/doctype/wa_nummer/test_wa_nummer.py](az_it/az_it/doctype/wa_nummer/test_wa_nummer.py) | bei Aufruf / Hilfsdatei | — |
@@ -142,6 +160,7 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 | Client-Code | [az_it/az_it/js_scripts/lead.js](az_it/az_it/js_scripts/lead.js) | registriert | doctype_js: Lead |
 | Client-Code | [az_it/az_it/js_scripts/quotation.js](az_it/az_it/js_scripts/quotation.js) | registriert | doctype_js: Quotation |
 | Client-Code | [az_it/az_it/js_scripts/sales_invoice.js](az_it/az_it/js_scripts/sales_invoice.js) | registriert | doctype_js: Sales Invoice |
+| Client-Code | [az_it/az_it/js_scripts/sales_invoice_email_attachment.js](az_it/az_it/js_scripts/sales_invoice_email_attachment.js) | registriert | doctype_js: Sales Invoice |
 | Client-Code | [az_it/az_it/js_scripts/sales_order.js](az_it/az_it/js_scripts/sales_order.js) | registriert | doctype_js: Sales Order |
 | Server-Code / Werkzeug | [az_it/az_it/page/system_diagnostics/diagnostics_cli.py](az_it/az_it/page/system_diagnostics/diagnostics_cli.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/page/system_diagnostics/diagnostics_core.py](az_it/az_it/page/system_diagnostics/diagnostics_core.py) | bei Aufruf / Hilfsdatei | — |
@@ -167,6 +186,7 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 | Server-Code / Werkzeug | [check-az.sh](check-az.sh) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [inspect-ca.sh](inspect-ca.sh) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [tests/test_customer_numbering.py](tests/test_customer_numbering.py) | bei Aufruf / Hilfsdatei | — |
+| Client-Code | [tests/test_invoice_email_attachment.js](tests/test_invoice_email_attachment.js) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [tests/test_versioning.py](tests/test_versioning.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [tools/bump_version.py](tools/bump_version.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [tools/script_inventory.py](tools/script_inventory.py) | bei Aufruf / Hilfsdatei | — |
