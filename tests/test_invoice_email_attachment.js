@@ -53,6 +53,7 @@ function dialog_fixture(options) {
     }
 
     const frm = {
+        doctype: "Sales Invoice",
         docname: "RG-1",
         doc: { name: "RG-1", docstatus: options.docstatus ?? 1, contact_person: "Buyer" },
         get_files: () => options.already_listed || options.lookups_once && storage.size ? [hybrid] : [],
@@ -130,11 +131,12 @@ for (const billing_first of [false, true]) {
     });
 }
 
-test("keeps the normal print option when no matching file is available", async () => {
+test("turns off document print even when no matching file is available", async () => {
     const { frm, alerts } = dialog_fixture({});
     const composer = await frm.email_doc();
     assert.deepEqual(composer.selected(), []);
-    assert.equal(composer.print.checked, true);
+    await composer.restore_native_draft();
+    assert.equal(composer.print.checked, false);
     assert.equal(alerts.length, 1);
 });
 
@@ -160,7 +162,13 @@ test("supports Frappe versions where email_doc does not return the composer", as
 
 test("leaves unsubmitted invoices outside the attachment lookup", async () => {
     const { frm, lookups, alerts } = dialog_fixture({ file: hybrid, docstatus: 0 });
-    await frm.email_doc();
+    const composer = await frm.email_doc();
     assert.equal(lookups.length, 0);
     assert.equal(alerts.length, 0);
+    assert.equal(composer.print.checked, false);
+    composer.print.click();
+    const reopened = await frm.email_doc();
+    assert.equal(reopened.print.checked, true);
+    reopened.clear_cache();
+    assert.equal((await frm.email_doc()).print.checked, false);
 });

@@ -10,6 +10,13 @@ ERPNext-Site. Maßgeblich für die aktuelle App-Version ist
 
 Keine weiteren Änderungen vorgemerkt.
 
+## 0.5.4 – 03.12.2026
+
+- Wählt den Dokumentendruck in neuen Rechnungs-E-Mails standardmäßig ab,
+  auch bei Rechnungsentwürfen. Die Option bleibt manuell wählbar. Fehlt bei
+  einer gebuchten Rechnung das ZUGFeRD-PDF, bleibt die Anhangsauswahl leer
+  und der Dialog zeigt einen Hinweis.
+
 ## 0.5.3 – 03.12.2026
 
 - Liefert das Server Script zur Überfälligkeitsprüfung bei Leads deaktiviert
