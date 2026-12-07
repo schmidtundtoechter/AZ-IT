@@ -17,6 +17,11 @@ RAM = "urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationE
 def get_invoice_pdf(invoice_name: str):
     invoice = frappe.get_doc("Sales Invoice", invoice_name)
     invoice.check_permission("read")
+    match = find_invoice_pdf(invoice)
+    return match[0] if match else None
+
+
+def find_invoice_pdf(invoice):
     if invoice.docstatus != 1:
         return None
 
@@ -52,7 +57,7 @@ def get_invoice_pdf(invoice_name: str):
         except (OSError, PyPdfError, ValueError, KeyError, TypeError, RecursionError):
             continue
 
-        return row
+        return row, content
 
     return None
 

@@ -40,6 +40,7 @@ Server-Code / Werkzeug;diagnostics_cli.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/
 Server-Code / Werkzeug;diagnostics_core.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/page/system_diagnostics/diagnostics_core.py;
 Server-Code / Werkzeug;system_diagnostics.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/page/system_diagnostics/system_diagnostics.py;
 Server-Code / Werkzeug;lead.py;bei API-Aufruf;;;az_it/az_it/python_scripts/lead.py;"cancel_todos_for_lead; aus js_scripts/lead.js aufgerufen."
+Server-Code / Werkzeug;auto_repeat.py;registriert;;;az_it/az_it/python_scripts/overrides/auto_repeat.py;DocType-Klasse: Auto Repeat
 Server-Code / Werkzeug;delivery_note_discount.py;registriert;;;az_it/az_it/python_scripts/overrides/delivery_note_discount.py;Delivery Note.validate: validate_custom_discount
 Server-Code / Werkzeug;item_description.py;registriert;;;az_it/az_it/python_scripts/overrides/item_description.py;Item.validate: prepend_item_name_to_description
 Server-Code / Werkzeug;lead.py;registriert;;;az_it/az_it/python_scripts/overrides/lead.py;API-Override: erpnext.crm.doctype.lead.lead.make_opportunity

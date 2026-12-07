@@ -51,6 +51,8 @@ def collect_rows():
             bind(function.rsplit(".", 1)[0].replace(".", "/") + ".py", f"Scheduler: {frequency}")
     for original, function in hooks["override_whitelisted_methods"].items():
         bind(function.rsplit(".", 1)[0].replace(".", "/") + ".py", f"API-Override: {original}")
+    for doctype, controller in hooks.get("override_doctype_class", {}).items():
+        bind(controller.rsplit(".", 1)[0].replace(".", "/") + ".py", f"DocType-Klasse: {doctype}")
     for line in (ROOT / "az_it/patches.txt").read_text().splitlines():
         if line.startswith("az_it."):
             bind(line.replace(".", "/") + ".py", "Registrierter Migrationspatch; einmalig pro Site")

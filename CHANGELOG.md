@@ -10,6 +10,27 @@ ERPNext-Site. Maßgeblich für die aktuelle App-Version ist
 
 Keine weiteren Änderungen vorgemerkt.
 
+## 0.5.5 – 07.12.2026
+
+### Kundenversand aus automatischen Rechnungswiederholungen
+
+- Die AZ-IT-App ersetzt den Standard-Druckanhang im automatischen
+  Rechnungsversand durch das gespeicherte PDF mit passender eingebetteter
+  Rechnungs-XML. Sie übernimmt Empfänger, Betreff und Nachricht der Serie und
+  legt die geprüften PDF-Bytes direkt in der Versandwarteschlange ab.
+- Bei einem Entwurf ist der Versand manuell. Nach der Buchung greift beim
+  Öffnen des E-Mail-Dialogs die vorhandene Vorauswahl. Fehlt bei der
+  automatischen Buchung das passende PDF, bleibt die Rechnung gebucht und
+  die Serie aktiv. Der automatische Versand stoppt mit einem Hinweis an der Rechnung.
+- Das Feld `custom_az_customer_dispatch_status` ist in der Rechnung sichtbar
+  und steht in der Liste als Spalte und Filter zur Verfügung. Andere
+  wiederkehrende Dokumenttypen verwenden weiterhin Frappe-Standard.
+- Im lokalen Labor mit Frappe 15.113.0 geprüft: automatische Buchung mit
+  zwei gespeicherten PDFs, genau ein passender Anhang in der Kunden-E-Mail,
+  Entwurf mit späterer manueller Buchung, fehlendes ZUGFeRD-PDF, Rücknahme
+  der Kunden-E-Mail bei Warteschlangenfehler und erneuter Aufruf für dieselbe
+  Rechnung. Der SMTP-Versand war abgeschaltet.
+
 ## 0.5.4 – 03.12.2026
 
 - Wählt den Dokumentendruck in neuen Rechnungs-E-Mails standardmäßig ab,
@@ -178,6 +199,7 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 | Server-Code / Werkzeug | [az_it/az_it/page/system_diagnostics/diagnostics_core.py](az_it/az_it/page/system_diagnostics/diagnostics_core.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/page/system_diagnostics/system_diagnostics.py](az_it/az_it/page/system_diagnostics/system_diagnostics.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/lead.py](az_it/az_it/python_scripts/lead.py) | bei API-Aufruf | cancel_todos_for_lead; aus js_scripts/lead.js aufgerufen. |
+| Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/auto_repeat.py](az_it/az_it/python_scripts/overrides/auto_repeat.py) | registriert | DocType-Klasse: Auto Repeat |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/delivery_note_discount.py](az_it/az_it/python_scripts/overrides/delivery_note_discount.py) | registriert | Delivery Note.validate: validate_custom_discount |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/item_description.py](az_it/az_it/python_scripts/overrides/item_description.py) | registriert | Item.validate: prepend_item_name_to_description |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/lead.py](az_it/az_it/python_scripts/overrides/lead.py) | registriert | API-Override: erpnext.crm.doctype.lead.lead.make_opportunity |
@@ -214,7 +236,7 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 | [pyproject.toml](pyproject.toml) | Paketkonfiguration; dynamische Version aus az_it/__init__.py |
 | [AGENTS.md](AGENTS.md) | Verbindliche Pflege der Dokumentation bei Änderungen |
 
-### Custom Fields: 76 Definitionen
+### Custom Fields: 77 Definitionen
 
 Enthält Fixtures und Customization-Dateien einschließlich Layoutfeldern. Derselbe Feldname kann in mehreren Quellen vorkommen; jede Definition bleibt sichtbar. Die Einstellungen zeigen auch explizit gespeicherte Null-/Aus-Werte. Nicht aufgeführte Attribute sind in der jeweiligen Quelle nicht gesetzt oder leer.
 
@@ -270,6 +292,7 @@ Enthält Fixtures und Customization-Dateien einschließlich Layoutfeldern. Derse
 | Quotation Item | is_egis_item | Is EGIS Item | Check | {"allow_in_quick_entry": 0, "allow_on_submit": 0, "bold": 0, "collapsible": 0, "columns": 0, "default": "0", "description": "Indicates if this item was imported from EGIS", "fetch_from": "item_code.is_egis_item", "fetch_if_empty": 0, "hidden": 0, "hide_border": 0, "hide_days": 0, "hide_seconds": 0, "ignore_user_permissions": 0, "ignore_xss_filter": 0, "in_global_search": 0, "in_list_view": 0, "in_preview": 0, "in_standard_filter": 0, "insert_after": "item_code", "is_virtual": 0, "length": 0, "no_copy": 0, "non_negative": 0, "permlevel": 0, "print_hide": 1, "print_hide_if_no_value": 0, "read_only": 1, "report_hide": 0, "reqd": 0, "search_index": 0, "show_dashboard": 0, "sort_options": 0, "translatable": 0, "unique": 0} | [az_it/fixtures/custom_field.json](az_it/fixtures/custom_field.json) |
 | Sales Invoice | custom_auftrag | Auftrag | Link | {"allow_in_quick_entry": 0, "allow_on_submit": 0, "bold": 0, "collapsible": 0, "columns": 0, "fetch_if_empty": 0, "hidden": 0, "hide_border": 0, "hide_days": 0, "hide_seconds": 0, "ignore_user_permissions": 0, "ignore_xss_filter": 0, "in_global_search": 0, "in_list_view": 0, "in_preview": 0, "in_standard_filter": 0, "insert_after": "custom_referenz", "is_virtual": 0, "length": 0, "no_copy": 0, "non_negative": 0, "options": "Sales Order", "permlevel": 0, "print_hide": 0, "print_hide_if_no_value": 0, "read_only": 0, "report_hide": 0, "reqd": 0, "search_index": 0, "show_dashboard": 0, "sort_options": 0, "translatable": 0, "unique": 0} | [az_it/az_it/custom/sales_invoice.json](az_it/az_it/custom/sales_invoice.json) |
 | Sales Invoice | custom_auftrag | Auftrag | Link | {"allow_in_quick_entry": 0, "allow_on_submit": 0, "bold": 0, "collapsible": 0, "columns": 0, "fetch_if_empty": 0, "hidden": 0, "hide_border": 0, "hide_days": 0, "hide_seconds": 0, "ignore_user_permissions": 0, "ignore_xss_filter": 0, "in_global_search": 0, "in_list_view": 0, "in_preview": 0, "in_standard_filter": 0, "insert_after": "custom_referenz", "is_virtual": 0, "length": 0, "no_copy": 0, "non_negative": 0, "options": "Sales Order", "permlevel": 0, "print_hide": 0, "print_hide_if_no_value": 0, "read_only": 0, "report_hide": 0, "reqd": 0, "search_index": 0, "show_dashboard": 0, "sort_options": 0, "translatable": 0, "unique": 0} | [az_it/fixtures/custom_field.json](az_it/fixtures/custom_field.json) |
+| Sales Invoice | custom_az_customer_dispatch_status | Kundenversand | Select | {"description": "Status des automatischen Kundenversands. Bei manuellem Versand erfolgt die Dateiauswahl im E-Mail-Dialog.", "in_list_view": 1, "in_standard_filter": 1, "insert_after": "auto_repeat", "no_copy": 1, "options": "\nManueller Versand\nEingereiht\nGestoppt", "print_hide": 1, "read_only": 1} | [az_it/fixtures/custom_field.json](az_it/fixtures/custom_field.json) |
 | Sales Invoice | custom_bedingung_zahlung | Zahlungsbedingungen (Druckformat) | Data | {"allow_in_quick_entry": 0, "allow_on_submit": 0, "bold": 0, "collapsible": 0, "columns": 0, "default": "nach Rechnungserhalt netto", "fetch_from": "custom_zahlungsbedingung.description", "fetch_if_empty": 1, "hidden": 0, "hide_border": 0, "hide_days": 0, "hide_seconds": 0, "ignore_user_permissions": 0, "ignore_xss_filter": 0, "in_global_search": 0, "in_list_view": 0, "in_preview": 0, "in_standard_filter": 0, "insert_after": "custom_zahlungsbedingung", "is_virtual": 0, "length": 0, "no_copy": 0, "non_negative": 0, "permlevel": 0, "print_hide": 0, "print_hide_if_no_value": 0, "read_only": 0, "report_hide": 0, "reqd": 0, "search_index": 0, "show_dashboard": 0, "sort_options": 0, "translatable": 1, "unique": 0} | [az_it/az_it/custom/sales_invoice.json](az_it/az_it/custom/sales_invoice.json) |
 | Sales Invoice | custom_bedingung_zahlung | Zahlungsbedingungen (Druckformat) | Data | {"allow_in_quick_entry": 0, "allow_on_submit": 0, "bold": 0, "collapsible": 0, "columns": 0, "default": "nach Rechnungserhalt netto", "fetch_from": "custom_zahlungsbedingung.description", "fetch_if_empty": 1, "hidden": 0, "hide_border": 0, "hide_days": 0, "hide_seconds": 0, "ignore_user_permissions": 0, "ignore_xss_filter": 0, "in_global_search": 0, "in_list_view": 0, "in_preview": 0, "in_standard_filter": 0, "insert_after": "custom_zahlungsbedingung", "is_virtual": 0, "length": 0, "no_copy": 0, "non_negative": 0, "permlevel": 0, "print_hide": 0, "print_hide_if_no_value": 0, "read_only": 0, "report_hide": 0, "reqd": 0, "search_index": 0, "show_dashboard": 0, "sort_options": 0, "translatable": 1, "unique": 0} | [az_it/fixtures/custom_field.json](az_it/fixtures/custom_field.json) |
 | Sales Invoice | custom_referenz | Referenz | Data | {"allow_in_quick_entry": 0, "allow_on_submit": 0, "bold": 0, "collapsible": 0, "columns": 0, "fetch_from": "custom_wa_nummer.wa_nummer", "fetch_if_empty": 1, "hidden": 0, "hide_border": 0, "hide_days": 0, "hide_seconds": 0, "ignore_user_permissions": 0, "ignore_xss_filter": 0, "in_global_search": 0, "in_list_view": 0, "in_preview": 0, "in_standard_filter": 0, "insert_after": "due_date", "is_virtual": 0, "length": 0, "no_copy": 0, "non_negative": 0, "permlevel": 0, "print_hide": 0, "print_hide_if_no_value": 0, "read_only": 0, "report_hide": 0, "reqd": 0, "search_index": 0, "show_dashboard": 0, "sort_options": 0, "translatable": 1, "unique": 0} | [az_it/az_it/custom/sales_invoice.json](az_it/az_it/custom/sales_invoice.json) |

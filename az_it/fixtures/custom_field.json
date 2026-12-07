@@ -1,5 +1,21 @@
 [
  {
+  "description": "Status des automatischen Kundenversands. Bei manuellem Versand erfolgt die Dateiauswahl im E-Mail-Dialog.",
+  "doctype": "Custom Field",
+  "dt": "Sales Invoice",
+  "fieldname": "custom_az_customer_dispatch_status",
+  "fieldtype": "Select",
+  "in_list_view": 1,
+  "in_standard_filter": 1,
+  "insert_after": "auto_repeat",
+  "label": "Kundenversand",
+  "name": "Sales Invoice-custom_az_customer_dispatch_status",
+  "no_copy": 1,
+  "options": "\nManueller Versand\nEingereiht\nGestoppt",
+  "print_hide": 1,
+  "read_only": 1
+ },
+ {
   "allow_in_quick_entry": 0,
   "allow_on_submit": 0,
   "bold": 0,
