@@ -24,6 +24,7 @@ Server Script;Lieferschein - ausliefernder_mitarbieter beim Speichern eintragen;
 Server Script;Seriennummer - Eingangsrechnung über SN-Bündel ermitteln und eintragen;aktiviert;Purchase Invoice;Before Submit;az_it/fixtures/server_script.json;"Exportierter Datenbankstatus; Live-Installation ungeprüft. FEHLT in hooks.py fixtures: wird bei erneutem Export nicht ausgewählt."
 Server-Code / Werkzeug;invoice_email_attachment.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/api/invoice_email_attachment.py;
 Server-Code / Werkzeug;script_inventory.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/api/script_inventory.py;
+Server-Code / Werkzeug;telephony.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/api/telephony.py;
 Server-Code / Werkzeug;debug_dunning.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/debug_dunning.py;
 Server-Code / Werkzeug;test_wa_nummer.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/doctype/wa_nummer/test_wa_nummer.py;
 Client-Code;wa_nummer.js;DocType-Controller;;;az_it/az_it/doctype/wa_nummer/wa_nummer.js;"Automatisch für WA Nummer; tatsächliche Installation ungeprüft."
@@ -41,6 +42,7 @@ Server-Code / Werkzeug;diagnostics_core.py;bei Aufruf / Hilfsdatei;;;az_it/az_it
 Server-Code / Werkzeug;system_diagnostics.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/page/system_diagnostics/system_diagnostics.py;
 Server-Code / Werkzeug;lead.py;bei API-Aufruf;;;az_it/az_it/python_scripts/lead.py;"cancel_todos_for_lead; aus js_scripts/lead.js aufgerufen."
 Server-Code / Werkzeug;auto_repeat.py;registriert;;;az_it/az_it/python_scripts/overrides/auto_repeat.py;DocType-Klasse: Auto Repeat
+Server-Code / Werkzeug;contact_3cx.py;registriert;;;az_it/az_it/python_scripts/overrides/contact_3cx.py;Contact.on_update: push_if_synced
 Server-Code / Werkzeug;delivery_note_discount.py;registriert;;;az_it/az_it/python_scripts/overrides/delivery_note_discount.py;Delivery Note.validate: validate_custom_discount
 Server-Code / Werkzeug;item_description.py;registriert;;;az_it/az_it/python_scripts/overrides/item_description.py;Item.validate: prepend_item_name_to_description
 Server-Code / Werkzeug;lead.py;registriert;;;az_it/az_it/python_scripts/overrides/lead.py;API-Override: erpnext.crm.doctype.lead.lead.make_opportunity
@@ -52,7 +54,9 @@ Server-Code / Werkzeug;sales_invoice_discount.py;registriert;;;az_it/az_it/pytho
 Server-Code / Werkzeug;sales_invoice_email.py;registriert;;;az_it/az_it/python_scripts/overrides/sales_invoice_email.py;Communication.validate: set_invoice_email_sender
 Server-Code / Werkzeug;sales_order.py;registriert;;;az_it/az_it/python_scripts/overrides/sales_order.py;Sales Order.validate: validate_preisanpassung
 Server-Code / Werkzeug;sales_order_discount.py;registriert;;;az_it/az_it/python_scripts/overrides/sales_order_discount.py;Sales Order.validate: validate_custom_discount
+Server-Code / Werkzeug;call_log.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/report/call_log/call_log.py;
 Server-Code / Werkzeug;create_wa_nummer_doctype.py;bei Aufruf / Hilfsdatei;;;az_it/az_it/setup/create_wa_nummer_doctype.py;
+Server-Code / Werkzeug;tasks.py;registriert;;;az_it/az_it/tasks.py;Scheduler: hourly
 Server-Code / Werkzeug;hooks.py;bei Aufruf / Hilfsdatei;;;az_it/hooks.py;
 Server-Code / Werkzeug;disable_clean_html_stock_setting.py;registriert;;;az_it/patches/v1_0/disable_clean_html_stock_setting.py;"Registrierter Migrationspatch; einmalig pro Site"
 Server-Code / Werkzeug;fix_blank_lines_in_descriptions.py;registriert;;;az_it/patches/v1_0/fix_blank_lines_in_descriptions.py;"Registrierter Migrationspatch; einmalig pro Site"

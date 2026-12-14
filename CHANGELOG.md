@@ -10,6 +10,20 @@ ERPNext-Site. Maßgeblich für die aktuelle App-Version ist
 
 Keine weiteren Änderungen vorgemerkt.
 
+## 0.5.6 – 14.12.2026
+
+### Bestehende 3CX-Anbindung für AZ erhalten
+
+- Übernimmt die 3CX-Anbindung aus dem produktiven AZ-IT-Stand 0.0.10. Die
+  bisherigen API-Pfade, das CRM-Template, der Bericht und die Synchronisation
+  über Kontaktänderungen und den stündlichen Job stehen wieder bereit.
+- Verwendet die bisherigen drei Site-Konfigurationsschlüssel und übernimmt
+  keine Zugangsdaten. Die bestehenden Kontakt- und Kommunikationsfelder
+  behalten ihre technischen Namen und Inhalte.
+- Baut auf 0.5.5 auf und enthält weiterhin den manuellen und automatischen
+  ZUGFeRD-Versand. Für AZ Test ist die Übernahme synthetischer Einstellungen
+  und ein Funktionstest mit simulierten 3CX-Antworten vorgesehen.
+
 ## 0.5.5 – 07.12.2026
 
 ### Kundenversand aus automatischen Rechnungswiederholungen
@@ -183,6 +197,7 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 | --- | --- | --- | --- |
 | Server-Code / Werkzeug | [az_it/az_it/api/invoice_email_attachment.py](az_it/az_it/api/invoice_email_attachment.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/api/script_inventory.py](az_it/az_it/api/script_inventory.py) | bei Aufruf / Hilfsdatei | — |
+| Server-Code / Werkzeug | [az_it/az_it/api/telephony.py](az_it/az_it/api/telephony.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/debug_dunning.py](az_it/az_it/debug_dunning.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/doctype/wa_nummer/test_wa_nummer.py](az_it/az_it/doctype/wa_nummer/test_wa_nummer.py) | bei Aufruf / Hilfsdatei | — |
 | Client-Code | [az_it/az_it/doctype/wa_nummer/wa_nummer.js](az_it/az_it/doctype/wa_nummer/wa_nummer.js) | DocType-Controller | Automatisch für WA Nummer; tatsächliche Installation ungeprüft. |
@@ -200,6 +215,7 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 | Server-Code / Werkzeug | [az_it/az_it/page/system_diagnostics/system_diagnostics.py](az_it/az_it/page/system_diagnostics/system_diagnostics.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/lead.py](az_it/az_it/python_scripts/lead.py) | bei API-Aufruf | cancel_todos_for_lead; aus js_scripts/lead.js aufgerufen. |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/auto_repeat.py](az_it/az_it/python_scripts/overrides/auto_repeat.py) | registriert | DocType-Klasse: Auto Repeat |
+| Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/contact_3cx.py](az_it/az_it/python_scripts/overrides/contact_3cx.py) | registriert | Contact.on_update: push_if_synced |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/delivery_note_discount.py](az_it/az_it/python_scripts/overrides/delivery_note_discount.py) | registriert | Delivery Note.validate: validate_custom_discount |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/item_description.py](az_it/az_it/python_scripts/overrides/item_description.py) | registriert | Item.validate: prepend_item_name_to_description |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/lead.py](az_it/az_it/python_scripts/overrides/lead.py) | registriert | API-Override: erpnext.crm.doctype.lead.lead.make_opportunity |
@@ -211,7 +227,9 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/sales_invoice_email.py](az_it/az_it/python_scripts/overrides/sales_invoice_email.py) | registriert | Communication.validate: set_invoice_email_sender |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/sales_order.py](az_it/az_it/python_scripts/overrides/sales_order.py) | registriert | Sales Order.validate: validate_preisanpassung |
 | Server-Code / Werkzeug | [az_it/az_it/python_scripts/overrides/sales_order_discount.py](az_it/az_it/python_scripts/overrides/sales_order_discount.py) | registriert | Sales Order.validate: validate_custom_discount |
+| Server-Code / Werkzeug | [az_it/az_it/report/call_log/call_log.py](az_it/az_it/report/call_log/call_log.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/az_it/setup/create_wa_nummer_doctype.py](az_it/az_it/setup/create_wa_nummer_doctype.py) | bei Aufruf / Hilfsdatei | — |
+| Server-Code / Werkzeug | [az_it/az_it/tasks.py](az_it/az_it/tasks.py) | registriert | Scheduler: hourly |
 | Server-Code / Werkzeug | [az_it/hooks.py](az_it/hooks.py) | bei Aufruf / Hilfsdatei | — |
 | Server-Code / Werkzeug | [az_it/patches/v1_0/disable_clean_html_stock_setting.py](az_it/patches/v1_0/disable_clean_html_stock_setting.py) | registriert | Registrierter Migrationspatch; einmalig pro Site |
 | Server-Code / Werkzeug | [az_it/patches/v1_0/fix_blank_lines_in_descriptions.py](az_it/patches/v1_0/fix_blank_lines_in_descriptions.py) | registriert | Registrierter Migrationspatch; einmalig pro Site |
@@ -236,12 +254,17 @@ Dateien mit registrierten Hooks sind entsprechend bezeichnet. Hilfsdateien und b
 | [pyproject.toml](pyproject.toml) | Paketkonfiguration; dynamische Version aus az_it/__init__.py |
 | [AGENTS.md](AGENTS.md) | Verbindliche Pflege der Dokumentation bei Änderungen |
 
-### Custom Fields: 77 Definitionen
+### Custom Fields: 82 Definitionen
 
 Enthält Fixtures und Customization-Dateien einschließlich Layoutfeldern. Derselbe Feldname kann in mehreren Quellen vorkommen; jede Definition bleibt sichtbar. Die Einstellungen zeigen auch explizit gespeicherte Null-/Aus-Werte. Nicht aufgeführte Attribute sind in der jeweiligen Quelle nicht gesetzt oder leer.
 
 | DocType | Feldname | Beschriftung | Typ | Weitere Einstellungen | Quelle |
 | --- | --- | --- | --- | --- | --- |
+| Communication | custom_call_type | Call Type | Data | {"insert_after": "communication_medium", "read_only": 1} | [az_it/az_it/custom/communication.json](az_it/az_it/custom/communication.json) |
+| Communication | custom_call_type | Call Type | Data | {"allow_in_quick_entry": 0, "allow_on_submit": 0, "bold": 0, "collapsible": 0, "columns": 0, "fetch_if_empty": 0, "hidden": 0, "hide_border": 0, "hide_days": 0, "hide_seconds": 0, "ignore_user_permissions": 0, "ignore_xss_filter": 0, "in_global_search": 0, "in_list_view": 0, "in_preview": 0, "in_standard_filter": 0, "insert_after": "communication_medium", "is_virtual": 0, "length": 0, "no_copy": 0, "non_negative": 0, "permlevel": 0, "print_hide": 0, "print_hide_if_no_value": 0, "read_only": 1, "report_hide": 0, "reqd": 0, "search_index": 0, "show_dashboard": 0, "sort_options": 0, "translatable": 0, "unique": 0} | [az_it/fixtures/custom_field.json](az_it/fixtures/custom_field.json) |
+| Communication | custom_duration_seconds | Duration (seconds) | Int | {"insert_after": "custom_call_type", "read_only": 1} | [az_it/az_it/custom/communication.json](az_it/az_it/custom/communication.json) |
+| Communication | custom_duration_seconds | Duration (seconds) | Int | {"allow_in_quick_entry": 0, "allow_on_submit": 0, "bold": 0, "collapsible": 0, "columns": 0, "fetch_if_empty": 0, "hidden": 0, "hide_border": 0, "hide_days": 0, "hide_seconds": 0, "ignore_user_permissions": 0, "ignore_xss_filter": 0, "in_global_search": 0, "in_list_view": 0, "in_preview": 0, "in_standard_filter": 0, "insert_after": "custom_call_type", "is_virtual": 0, "length": 0, "no_copy": 0, "non_negative": 0, "permlevel": 0, "print_hide": 0, "print_hide_if_no_value": 0, "read_only": 1, "report_hide": 0, "reqd": 0, "search_index": 0, "show_dashboard": 0, "sort_options": 0, "translatable": 0, "unique": 0} | [az_it/fixtures/custom_field.json](az_it/fixtures/custom_field.json) |
+| Contact | custom_3cx_synced | In 3CX Phonebook | Check | {"default": "0", "insert_after": "last_name", "read_only": 1} | [az_it/fixtures/custom_field.json](az_it/fixtures/custom_field.json) |
 | Contact | custom_email_zentrale | Email Zentrale | Data | {"allow_in_quick_entry": 1, "insert_after": "custom_telefon_zentrale", "translatable": 1} | [az_it/az_it/custom/contact.json](az_it/az_it/custom/contact.json) |
 | Contact | custom_präfix | Titel | Data | {"in_list_view": 1, "in_preview": 1, "in_standard_filter": 1, "insert_after": "contact_section", "translatable": 1} | [az_it/az_it/custom/contact.json](az_it/az_it/custom/contact.json) |
 | Contact | custom_telefon_zentrale | Telefon Zentrale | Data | {"allow_in_quick_entry": 1, "insert_after": "company_name", "translatable": 1} | [az_it/az_it/custom/contact.json](az_it/az_it/custom/contact.json) |
